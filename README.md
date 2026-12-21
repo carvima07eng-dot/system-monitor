@@ -4,6 +4,10 @@
 
 Record CPU and physical memory usage on **Windows and Linux** with a small C++20 command-line tool. It writes one row per interval to standard output, so you can save a CSV or pipe the data into another tool.
 
+[**Explore the interactive viewer**](https://carvima07eng-dot.github.io/monitor.html) · [Download the sample data](sample.csv)
+
+The viewer starts with a labelled simulation. Choose **Linux recording** to see the two real measurements below, or open a local CSV. The file stays in your browser.
+
 ## Example
 
 Two samples collected on Linux ([CSV](sample.csv))
@@ -47,6 +51,6 @@ The optional argument sets the number of samples (1–86400, default 5). Each sa
 
 ## Verification
 
-[Eleven checks](tests.cpp) cover counter rollover, invalid ranges, boundaries and large values. CTest also records one live sample and checks rejection of an invalid argument. [First successful Windows and Ubuntu run](https://github.com/carvima07eng-dot/system-monitor/actions/runs/50854488241).
+[Eleven checks](tests.cpp) cover counter rollover, invalid ranges, boundaries and large values. The [CLI contract test](tests/cli.cmake) checks six invalid invocations, the CSV header, row count, sample order and percentage ranges. On Linux it also checks that a full output device returns status 1. [First successful Windows and Ubuntu run](https://github.com/carvima07eng-dot/system-monitor/actions/runs/50854488241).
 
 This initial implementation was generated with AI assistance.

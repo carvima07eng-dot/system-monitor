@@ -73,9 +73,9 @@ int main(int argc, char** argv) try {
         }
     }
     // A broken output stream must stop sampling immediately, even for long runs.
-    std::cout.exceptions(std::ios::badbit | std::ios::failbit);
     auto prev = cpu();
     std::cout << "sample,cpu_pct,ram_pct,available_mib\n" << std::fixed << std::setprecision(2) << std::flush;
+    if (!std::cout) { std::cerr << "Cannot write CSV header\n"; return 1; }
     for (unsigned i = 1; i <= samples; ++i) {
         std::this_thread::sleep_for(std::chrono::seconds(1));
         auto next = cpu();
@@ -83,6 +83,7 @@ int main(int argc, char** argv) try {
         auto busy = load(prev, next), ram = used(m.total, m.available);
         if (!busy || !ram) throw std::runtime_error("Invalid counter interval");
         std::cout << i << ',' << *busy << ',' << *ram << ',' << m.available / 1048576 << std::endl;
+        if (!std::cout) { std::cerr << "Cannot write CSV row\n"; return 1; }
         prev = next;
     }
     return std::cout ? 0 : 1;

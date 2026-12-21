@@ -72,8 +72,10 @@ int main(int argc, char** argv) try {
             return 2;
         }
     }
+    // A broken output stream must stop sampling immediately, even for long runs.
+    std::cout.exceptions(std::ios::badbit | std::ios::failbit);
     auto prev = cpu();
-    std::cout << "sample,cpu_pct,ram_pct,available_mib\n" << std::fixed << std::setprecision(2);
+    std::cout << "sample,cpu_pct,ram_pct,available_mib\n" << std::fixed << std::setprecision(2) << std::flush;
     for (unsigned i = 1; i <= samples; ++i) {
         std::this_thread::sleep_for(std::chrono::seconds(1));
         auto next = cpu();
